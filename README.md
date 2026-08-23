@@ -46,7 +46,7 @@ The project also provides optional integrations for GPU and other libraries. The
 | -------------------------- | ------ |
 | CUDA                       | ✔️     |
 | HIP                        | ✔️     |
-| SYCL                       | ❌     |
+| SYCL                       | ✔️     |
 | OpenCL                     | ❌     |
 | alpaka                     | ✔️     |
 | ONNX Runtime               | ✔️     |
@@ -71,6 +71,7 @@ Optional dependencies (only required for integration headers):
 
 - CUDA
 - HIP v1.6 or later
+- SYCL 2020 compiler such as IntelSYCL/oneAPI DPC++. The SYCL integration isn't compatible with AdaptiveCPP as it doesn't support SYCL `host_task`
 - alpaka v2.0.0 or later, compiler supporting C++20 or later
 - ONNX Runtime v1.16 or later
 
