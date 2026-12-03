@@ -206,8 +206,10 @@ static inline OutputIt wait_for_range(ForwardIt first, ForwardIt last,
         context.suspend_point = tag;
         std::size_t i = 0;
         for (auto it = first; it != last; ++it, ++i) {
+            // NOLINTBEGIN(cppcoreguidelines-pro-bounds-avoid-unchecked-container-access)
             items[i] = {&context, &errs[i]};
             detail::register_callback(*it, items[i]);
+            // NOLINTEND(cppcoreguidelines-pro-bounds-avoid-unchecked-container-access)
         }
     });
 
