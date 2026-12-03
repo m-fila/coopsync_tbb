@@ -3,5 +3,6 @@ checkersReport:*
 unusedFunction:*
 unmatchedSuppression:*
 unreadVariable:*
+missingInclude:build/alpaka_build_files/*
 
 noExplicitConstructor:include/coopsync_tbb/future.hpp
