@@ -72,10 +72,10 @@ Optional dependencies (only required for integration headers):
 - CUDA
 - HIP v1.6 or later
 - SYCL 2020 compiler such as IntelSYCL/oneAPI DPC++. The SYCL integration isn't compatible with AdaptiveCPP as it doesn't support SYCL `host_task`
-- alpaka v2.0.0 or later, compiler supporting C++20 or later
+- alpaka v2.0.0 or later, compiler supporting C++20 or later. Consult the [alpaka documentation](https://alpaka.readthedocs.io) for additional requirements and limitations regarding the supported backends and compilers
 - ONNX Runtime v1.16 or later
 
-The optional dependencies are not needed to build the core library. They are only required if you include headers that provide given integration, such as `coopsync/cuda/wait_for.hpp` for CUDA or the corresponding HIP headers.
+The optional dependencies are not needed to build the core library. They are only required if you include headers that provide given integration, such as `coopsync/cuda/wait_for.hpp` for CUDA.
 
 ## Building
 
@@ -88,7 +88,7 @@ cmake --build --preset default
 
 By default the project will fetch the dependencies. To find and use the system dependencies instead, set the CMake `-DCOOPSYNC_TBB_USE_SYSTEM_LIBS=ON` flag during configuration.
 
-To disable building the tests, set the CMake `-DCOOPSYNC_TBB_BUILD_TESTING=OFF` flag during configuration.
+To disable building the tests, set the CMake `-DCOOPSYNC_TBB_BUILD_TESTING=OFF` flag during configuration. Tests for the integrations are built by default if the corresponding dependencies are found. To disable building the tests for a specific integration, set the CMake `-DCOOPSYNC_TBB_BUILD_XXX_TESTING=OFF` flag during configuration, where `XXX` is the name of the integration, e.g. `CUDA`, `ALPAKA`, etc.
 
 To disable installing the library, set the CMake `-DCOOPSYNC_TBB_INSTALL=OFF` flag during configuration.
 
