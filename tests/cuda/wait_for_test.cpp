@@ -106,7 +106,7 @@ TEST(CUDAWaitFor, WaitForAllOneStream) {
 
     const auto errs = coopsync_tbb::cuda::wait_for_all(0u, stream);
     ASSERT_EQ(errs.size(), 1u);
-    ASSERT_EQ(errs[0], cudaSuccess);
+    ASSERT_EQ(errs.at(0), cudaSuccess);
     ASSERT_EQ(cudaEventQuery(event), cudaSuccess);
     ASSERT_EQ(cudaStreamSynchronize(stream), cudaSuccess);
     ASSERT_EQ(cudaGetLastError(), cudaSuccess);
@@ -140,8 +140,8 @@ TEST(CUDAWaitFor, WaitForAllTwoStreams) {
 
     const auto errs = coopsync_tbb::cuda::wait_for_all(0u, s0, s1);
     ASSERT_EQ(errs.size(), 2u);
-    ASSERT_EQ(errs[0], cudaSuccess);
-    ASSERT_EQ(errs[1], cudaSuccess);
+    ASSERT_EQ(errs.at(0), cudaSuccess);
+    ASSERT_EQ(errs.at(1), cudaSuccess);
     ASSERT_EQ(cudaEventQuery(e0), cudaSuccess);
     ASSERT_EQ(cudaEventQuery(e1), cudaSuccess);
 
@@ -180,10 +180,10 @@ TEST(CUDAWaitFor, WaitForAllDuplicatedStreams) {
 
     const auto errs = coopsync_tbb::cuda::wait_for_all(0u, s0, s1, s0, s1);
     ASSERT_EQ(errs.size(), 4u);
-    ASSERT_EQ(errs[0], cudaSuccess);
-    ASSERT_EQ(errs[1], cudaSuccess);
-    ASSERT_EQ(errs[2], cudaSuccess);
-    ASSERT_EQ(errs[3], cudaSuccess);
+    ASSERT_EQ(errs.at(0), cudaSuccess);
+    ASSERT_EQ(errs.at(1), cudaSuccess);
+    ASSERT_EQ(errs.at(2), cudaSuccess);
+    ASSERT_EQ(errs.at(3), cudaSuccess);
     ASSERT_EQ(cudaEventQuery(e0), cudaSuccess);
     ASSERT_EQ(cudaEventQuery(e1), cudaSuccess);
 
@@ -240,8 +240,8 @@ TEST(CUDAWaitFor, WaitForRangeTwoStreams) {
     (void)out;
 
     ASSERT_EQ(errs.size(), 2u);
-    ASSERT_EQ(errs[0], cudaSuccess);
-    ASSERT_EQ(errs[1], cudaSuccess);
+    ASSERT_EQ(errs.at(0), cudaSuccess);
+    ASSERT_EQ(errs.at(1), cudaSuccess);
     ASSERT_EQ(cudaEventQuery(e0), cudaSuccess);
     ASSERT_EQ(cudaEventQuery(e1), cudaSuccess);
 
@@ -290,10 +290,10 @@ TEST(CUDAWaitFor, WaitForRangeDuplicatedStreams) {
     (void)out;
 
     ASSERT_EQ(errs.size(), 4u);
-    ASSERT_EQ(errs[0], cudaSuccess);
-    ASSERT_EQ(errs[1], cudaSuccess);
-    ASSERT_EQ(errs[2], cudaSuccess);
-    ASSERT_EQ(errs[3], cudaSuccess);
+    ASSERT_EQ(errs.at(0), cudaSuccess);
+    ASSERT_EQ(errs.at(1), cudaSuccess);
+    ASSERT_EQ(errs.at(2), cudaSuccess);
+    ASSERT_EQ(errs.at(3), cudaSuccess);
     ASSERT_EQ(cudaEventQuery(e0), cudaSuccess);
     ASSERT_EQ(cudaEventQuery(e1), cudaSuccess);
 

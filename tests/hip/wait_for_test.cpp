@@ -108,7 +108,7 @@ TEST(HIPWaitFor, WaitForAllOneStream) {
 
     const auto errs = coopsync_tbb::hip::wait_for_all(stream);
     ASSERT_EQ(errs.size(), 1u);
-    ASSERT_EQ(errs[0], hipSuccess);
+    ASSERT_EQ(errs.at(0), hipSuccess);
     ASSERT_EQ(hipEventQuery(event), hipSuccess);
 
     ASSERT_EQ(hipStreamSynchronize(stream), hipSuccess);
@@ -143,8 +143,8 @@ TEST(HIPWaitFor, WaitForAllTwoStreams) {
 
     const auto errs = coopsync_tbb::hip::wait_for_all(s0, s1);
     ASSERT_EQ(errs.size(), 2u);
-    ASSERT_EQ(errs[0], hipSuccess);
-    ASSERT_EQ(errs[1], hipSuccess);
+    ASSERT_EQ(errs.at(0), hipSuccess);
+    ASSERT_EQ(errs.at(1), hipSuccess);
     ASSERT_EQ(hipEventQuery(e0), hipSuccess);
     ASSERT_EQ(hipEventQuery(e1), hipSuccess);
 
@@ -183,10 +183,10 @@ TEST(HIPWaitFor, WaitForAllDuplicatedStreams) {
 
     const auto errs = coopsync_tbb::hip::wait_for_all(s0, s1, s0, s1);
     ASSERT_EQ(errs.size(), 4u);
-    ASSERT_EQ(errs[0], hipSuccess);
-    ASSERT_EQ(errs[1], hipSuccess);
-    ASSERT_EQ(errs[2], hipSuccess);
-    ASSERT_EQ(errs[3], hipSuccess);
+    ASSERT_EQ(errs.at(0), hipSuccess);
+    ASSERT_EQ(errs.at(1), hipSuccess);
+    ASSERT_EQ(errs.at(2), hipSuccess);
+    ASSERT_EQ(errs.at(3), hipSuccess);
     ASSERT_EQ(hipEventQuery(e0), hipSuccess);
     ASSERT_EQ(hipEventQuery(e1), hipSuccess);
 
@@ -243,8 +243,8 @@ TEST(HIPWaitFor, WaitForRangeTwoStreams) {
     (void)out;
 
     ASSERT_EQ(errs.size(), 2u);
-    ASSERT_EQ(errs[0], hipSuccess);
-    ASSERT_EQ(errs[1], hipSuccess);
+    ASSERT_EQ(errs.at(0), hipSuccess);
+    ASSERT_EQ(errs.at(1), hipSuccess);
     ASSERT_EQ(hipEventQuery(e0), hipSuccess);
     ASSERT_EQ(hipEventQuery(e1), hipSuccess);
 
@@ -293,10 +293,10 @@ TEST(HIPWaitFor, WaitForRangeDuplicatedStreams) {
     (void)out;
 
     ASSERT_EQ(errs.size(), 4u);
-    ASSERT_EQ(errs[0], hipSuccess);
-    ASSERT_EQ(errs[1], hipSuccess);
-    ASSERT_EQ(errs[2], hipSuccess);
-    ASSERT_EQ(errs[3], hipSuccess);
+    ASSERT_EQ(errs.at(0), hipSuccess);
+    ASSERT_EQ(errs.at(1), hipSuccess);
+    ASSERT_EQ(errs.at(2), hipSuccess);
+    ASSERT_EQ(errs.at(3), hipSuccess);
     ASSERT_EQ(hipEventQuery(e0), hipSuccess);
     ASSERT_EQ(hipEventQuery(e1), hipSuccess);
 
