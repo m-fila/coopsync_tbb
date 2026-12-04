@@ -28,11 +28,16 @@ jobs:
 
       - name: Install dependencies
         run: |
+          wget -O- https://apt.repos.intel.com/intel-gpg-keys/GPG-PUB-KEY-INTEL-SW-PRODUCTS.PUB \
+            | gpg --dearmor | sudo tee /usr/share/keyrings/oneapi-archive-keyring.gpg > /dev/null
+          echo "deb [signed-by=/usr/share/keyrings/oneapi-archive-keyring.gpg] https://apt.repos.intel.com/oneapi all main" \
+            | sudo tee /etc/apt/sources.list.d/oneAPI.list
           sudo apt-get update
-          sudo apt-get install -y cmake gcc g++ clang pkg-config ninja-build
+          sudo apt-get install -y cmake gcc g++ clang pkg-config ninja-build intel-oneapi-compiler-dpcpp-cpp
 
       - name: Configure
         run: |
+          source /opt/intel/oneapi/setvars.sh --config=tests/sycl/config.txt
           cmake -S . -B build \
             -DCMAKE_BUILD_TYPE=${{ matrix.build_type }} \
             -DCMAKE_CXX_STANDARD=${{ matrix.cxx_standard }} \
@@ -41,10 +46,14 @@ jobs:
             -DCOOPSYNC_TBB_BUILD_MODULES=${{ matrix.cxx_standard >= 20 && 'ON' || 'OFF' }}
 
       - name: Build
-        run: cmake --build build
+        run: |
+          source /opt/intel/oneapi/setvars.sh --config=tests/sycl/config.txt
+          cmake --build build
 
       - name: Test
-        run: ctest --test-dir build --output-on-failure
+        run: |
+          source /opt/intel/oneapi/setvars.sh --config=tests/sycl/config.txt
+          ctest --test-dir build --output-on-failure
 
       - name: Install to ./install
         run: cmake --install build --prefix install
