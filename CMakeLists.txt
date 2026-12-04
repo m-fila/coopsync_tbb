@@ -139,6 +139,7 @@ target_sources(
         # integrations
         include/coopsync_tbb/cuda/wait_for.hpp
         include/coopsync_tbb/hip/wait_for.hpp
+        include/coopsync_tbb/sycl/wait_for.hpp
         include/coopsync_tbb/alpaka/wait_for.hpp
         include/coopsync_tbb/onnx/wait_for.hpp
   PRIVATE # public API

@@ -53,6 +53,14 @@ if(COOPSYNC_TBB_BUILD_HIP_TESTING)
   add_subdirectory(hip)
 endif()
 
+# SYCL
+
+find_package(IntelSYCL QUIET)
+option(COOPSYNC_TBB_BUILD_SYCL_TESTING "Enable SYCL tests" ${IntelSYCL_FOUND})
+if(COOPSYNC_TBB_BUILD_SYCL_TESTING)
+  add_subdirectory(sycl)
+endif()
+
 # alpaka
 
 option(COOPSYNC_TBB_BUILD_ALPAKA_TESTING "Enable alpaka tests" TRUE)
