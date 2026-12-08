@@ -13,6 +13,9 @@ endif()
 if(${hip_FOUND})
   set(alpaka_DEP_HIP ON CACHE BOOL "Enable the alpaka HIP backend")
 endif()
+if(${IntelSYCL_FOUND})
+  set(alpaka_DEP_ONEAPI ON CACHE BOOL "Enable the alpaka SYCL backend")
+endif()
 set(
   alpaka_SUPPRESS_TARGET_WARNING
   ON
@@ -68,5 +71,11 @@ endif()
 if(alpaka_DEP_HIP)
   add_coopsync_tbb_alpaka_test(
     coopsync_tbb_alpaka_hip_test alpaka::hip
+  )
+endif()
+
+if(alpaka_DEP_ONEAPI)
+  add_coopsync_tbb_alpaka_test(
+    coopsync_tbb_alpaka_sycl_test alpaka::oneapi
   )
 endif()
