@@ -12,9 +12,9 @@ namespace coopsync_tbb {
 /// @brief alpaka integration.
 namespace alpaka {
 
-#if defined(COOPSYNC_TBB_DOXYGEN) || (300000000 <= ALPAKA_VERSION)
+#if defined(COOPSYNC_TBB_DOXYGEN) || (ALPAKA_VERSION) >= 300000000
 /// @brief Suspends the current TBB task until all the work in a given alpaka
-/// queue is complete. Available with alpaka >= 3.0.0.
+/// queue is complete. Available with alpaka version 3.
 /// @tparam Device A type fulfilling the alpaka device requirements.
 /// @param queue The alpaka queue to wait for.
 /// @throws std::exception Rethrows any exception thrown by the alpaka enqueue
@@ -26,32 +26,16 @@ void wait_for(::alpaka::onHost::Queue<Device>& queue);
 #endif
 
 #if defined(COOPSYNC_TBB_DOXYGEN) || \
-    (200200000 <= ALPAKA_VERSION && ALPAKA_VERSION < 300000000)
+    (200000000 <= ALPAKA_VERSION && ALPAKA_VERSION < 300000000)
 /// @brief Suspends the current TBB task until all the work in a given alpaka
-/// queue is complete. Available with alpaka >= 2.2.0 and < 3.0.0.
-/// @tparam Queue A type fulfilling the alpaka queue requirements and
-/// satisfying \c alpaka::concepts::Queue.
+/// queue is complete. Available with alpaka version 2.
+/// @tparam Queue A type fulfilling the alpaka queue requirements.
 /// @param queue The alpaka queue to wait for.
 /// @throws std::exception Rethrows any exception thrown by the alpaka enqueue
 /// operation.
 /// @note In case of error during enqueue, the task is resumed immediately and
 /// the exception is rethrown.
-template <::alpaka::concepts::Queue Queue>
-void wait_for(Queue& queue);
-#endif
-
-#if defined(COOPSYNC_TBB_DOXYGEN) || \
-    (200000000 <= ALPAKA_VERSION && ALPAKA_VERSION < 200200000)
-/// @brief Suspends the current TBB task until all the work in a given alpaka
-/// queue is complete. Available with alpaka >= 2.0.0 and < 2.2.0.
-/// @tparam Queue A type fulfilling the alpaka queue requirements and
-/// satisfying \c alpaka::isQueue.
-/// @param queue The alpaka queue to wait for.
-/// @throws std::exception Rethrows any exception thrown by the alpaka enqueue
-/// operation.
-/// @note In case of error during enqueue, the task is resumed immediately and
-/// the exception is rethrown.
-template <::alpaka::isQueue Queue>
+template <typename Queue>
 void wait_for(Queue& queue);
 #endif
 
@@ -63,13 +47,8 @@ void wait_for(::alpaka::onHost::Queue<Device>& queue) {
             [suspend_point]() { ::tbb::task::resume(suspend_point); });
     });
 }
-#else
-
-#if if ALPAKA_VERSION >= 200200000
-template <::alpaka::concepts::Queue Queue>
-#else
-template <::alpaka::isQueue Queue>
-#endif
+#elif ALPAKA_VERSION >= 200000000
+template <typename Queue>
 void wait_for(Queue& queue) {
     ::tbb::task::suspend([&queue](::tbb::task::suspend_point suspend_point) {
         ::alpaka::enqueue(
